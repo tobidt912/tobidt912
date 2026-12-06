@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="304" height="46" viewBox="0 0 304 46" role="img" aria-label="Facebook — tobi.dt912">
+  <defs>
+    <linearGradient id="fbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5A0810"/>
+      <stop offset="55%" stop-color="#380409"/>
+      <stop offset="100%" stop-color="#200205"/>
+    </linearGradient>
+    <linearGradient id="fbBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.52"/>
+      <stop offset="50%" stop-color="#FF9E8A" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FFF0DC" stop-opacity="0.52"/>
+    </linearGradient>
+    <filter id="fbGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .lbl { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #FFF0DC; letter-spacing: 1.3px; }
+      .sub { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 10px; font-weight: 600; fill: #FFD8BC; letter-spacing: 0.4px; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="302" height="44" rx="22" fill="url(#fbBg)" stroke="url(#fbBorder)" stroke-width="1.2"/>
+  <circle cx="24" cy="23" r="3.2" fill="#FFF0DC" filter="url(#fbGlow)">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <path d="M47.5 15.8h2.7v2.4h-1.8c-.7 0-.9.3-.9 1v1.4h2.7l-.3 2.5h-2.4v6.2h-2.8v-6.2h-2v-2.5h2v-1.8c0-2.1 1.2-3 2.8-3Z" fill="#FFF0DC"/>
+  <text x="64" y="26.5" class="lbl">FACEBOOK</text>
+  <line x1="140" y1="14" x2="140" y2="32" stroke="#FFF0DC" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="152" y="26.5" class="sub">tobi.dt912</text>
+  <path d="M276 27 L283 20 M277.5 20 H283 V25.5" fill="none" stroke="#FFF0DC" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

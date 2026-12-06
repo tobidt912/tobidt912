@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="304" height="46" viewBox="0 0 304 46" role="img" aria-label="Discord — Direct Profile">
+  <defs>
+    <linearGradient id="dcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5A0810"/>
+      <stop offset="55%" stop-color="#380409"/>
+      <stop offset="100%" stop-color="#200205"/>
+    </linearGradient>
+    <linearGradient id="dcBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.52"/>
+      <stop offset="50%" stop-color="#FF9E8A" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FFF0DC" stop-opacity="0.52"/>
+    </linearGradient>
+    <filter id="dcGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .lbl { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #FFF0DC; letter-spacing: 1.3px; }
+      .sub { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 10px; font-weight: 600; fill: #FFD8BC; letter-spacing: 0.4px; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="302" height="44" rx="22" fill="url(#dcBg)" stroke="url(#dcBorder)" stroke-width="1.2"/>
+  <circle cx="24" cy="23" r="3.2" fill="#FFF0DC" filter="url(#dcGlow)">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <path d="M53.2 18.2a12.5 12.5 0 0 0-3.1-1c-.1.2-.3.6-.4.8a11.7 11.7 0 0 0-3.5 0c-.1-.2-.3-.6-.4-.8a12.5 12.5 0 0 0-3.1 1c-2 3-2.5 5.9-2.3 8.7 1.3 1 2.6 1.6 3.8 2 .3-.4.6-.9.8-1.4-.4-.2-.9-.4-1.3-.6l.3-.2c2.5 1.1 5.2 1.1 7.6 0l.3.2c-.4.2-.8.4-1.3.6.2.5.5 1 .8 1.4 1.2-.4 2.5-1 3.8-2 .3-3.3-.5-6.2-2.2-8.7Zm-7.6 6.9c-.7 0-1.3-.7-1.3-1.5s.6-1.5 1.3-1.5 1.3.7 1.3 1.5-.6 1.5-1.3 1.5Zm4.7 0c-.7 0-1.3-.7-1.3-1.5s.6-1.5 1.3-1.5 1.3.7 1.3 1.5-.6 1.5-1.3 1.5Z" fill="#FFF0DC"/>
+  <text x="64" y="26.5" class="lbl">DISCORD</text>
+  <line x1="134" y1="14" x2="134" y2="32" stroke="#FFF0DC" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="146" y="26.5" class="sub">OPEN PROFILE</text>
+  <path d="M276 27 L283 20 M277.5 20 H283 V25.5" fill="none" stroke="#FFF0DC" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
