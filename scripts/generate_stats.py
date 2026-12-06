@@ -7,6 +7,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -14,7 +15,9 @@ from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "tobidt912").strip()
 TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+FORCE_UPDATE = os.environ.get("FORCE_UPDATE", "0").strip() == "1"
 OUTPUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "telemetry-noir.svg"
+METRICS_RE = re.compile(r"<!--\s*metrics:(\{.*?\})\s*-->")
 
 LANG_PALETTE = [
     "#FFFFFF",
@@ -96,6 +99,7 @@ def build_svg(
     forks: int,
     languages: list[tuple[str, float]],
     synced_utc: str,
+    metrics_sig: str,
 ) -> str:
     bar_x = 30.0
     bar_y = 274.0
@@ -165,6 +169,7 @@ def build_svg(
     legends_svg = "\n      ".join(legend_items)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="656" height="336" viewBox="0 0 656 336" role="img" aria-label="Live GitHub Telemetry for {html.escape(USERNAME)}">
+  <!-- metrics:{metrics_sig} -->
   <defs>
     <linearGradient id="tBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#060709"/>
@@ -276,6 +281,25 @@ def main() -> int:
     followers = int(user.get("followers", 0))
 
     languages = collect_languages(flagship_repos or non_fork_repos)
+    metrics_sig = json.dumps(
+        {
+            "followers": followers,
+            "forks": total_forks,
+            "languages": [[lang, round(pct)] for lang, pct in languages],
+            "repos": len(flagship_repos),
+            "stars": total_stars,
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+
+    if OUTPUT_PATH.exists() and not FORCE_UPDATE:
+        existing_text = OUTPUT_PATH.read_text(encoding="utf-8")
+        match = METRICS_RE.search(existing_text)
+        if match and match.group(1) == metrics_sig:
+            print(f"No telemetry change detected ({metrics_sig}); skipping rewrite.")
+            return 0
+
     synced_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     svg = build_svg(
@@ -285,12 +309,13 @@ def main() -> int:
         forks=total_forks,
         languages=languages,
         synced_utc=synced_utc,
+        metrics_sig=metrics_sig,
     )
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(svg, encoding="utf-8")
     print(
-        f"Generated {OUTPUT_PATH} | stars={total_stars} followers={followers} "
+        f"Updated {OUTPUT_PATH} | stars={total_stars} followers={followers} "
         f"repos={len(flagship_repos)} forks={total_forks} langs={languages}"
     )
     return 0

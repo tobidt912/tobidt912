@@ -2,7 +2,7 @@ name: Update Live Telemetry & Snake
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
     branches:
@@ -13,6 +13,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: profile-live-sync
+  cancel-in-progress: false
 
 jobs:
   update-profile:
@@ -26,13 +30,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate live telemetry SVG
+      - name: Generate live telemetry SVG (diff-only on schedule)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
+          FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
         run: python scripts/generate_stats.py
 
+      - name: Check if contribution snake sync is due
+        id: snake_check
+        run: |
+          HOUR=$(date -u +%H)
+          MIN=$(date -u +%M)
+          if [ "${{ github.event_name }}" != "schedule" ] || { [ $((10#$HOUR % 6)) -eq 0 ] && [ $((10#$MIN)) -lt 20 ]; }; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Generate GitHub contribution snake
+        if: steps.snake_check.outputs.run == 'true'
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
