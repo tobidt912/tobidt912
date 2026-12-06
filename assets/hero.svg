@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Trần Thành Đạt — Full-Stack, Systems &amp; Security Researcher">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Trần Thành Đạt — Spider-Man HUD Profile">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#220306"/>
@@ -7,21 +7,40 @@
       <stop offset="100%" stop-color="#300408"/>
     </linearGradient>
 
-    <radialGradient id="radarAura" cx="78%" cy="42%" r="36%">
-      <stop offset="0%" stop-color="#B81825" stop-opacity="0.62"/>
-      <stop offset="48%" stop-color="#790B13" stop-opacity="0.34"/>
+    <radialGradient id="spiderAura" cx="78%" cy="41%" r="36%">
+      <stop offset="0%" stop-color="#C91927" stop-opacity="0.65"/>
+      <stop offset="46%" stop-color="#790B13" stop-opacity="0.38"/>
       <stop offset="100%" stop-color="#220306" stop-opacity="0"/>
     </radialGradient>
 
     <radialGradient id="creamBloom" cx="14%" cy="16%" r="38%">
-      <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.13"/>
       <stop offset="60%" stop-color="#FFF0DC" stop-opacity="0.03"/>
       <stop offset="100%" stop-color="#FFF0DC" stop-opacity="0"/>
     </radialGradient>
 
+    <radialGradient id="maskGrad" cx="42%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#CC1B28"/>
+      <stop offset="38%" stop-color="#8F0E18"/>
+      <stop offset="76%" stop-color="#58060C"/>
+      <stop offset="100%" stop-color="#2A0306"/>
+    </radialGradient>
+
+    <linearGradient id="maskRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#FF9E8A" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#8F101A" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <linearGradient id="lensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="55%" stop-color="#FFF0DC"/>
+      <stop offset="100%" stop-color="#F2D7B6"/>
+    </linearGradient>
+
     <linearGradient id="frameBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.45"/>
-      <stop offset="45%" stop-color="#D94552" stop-opacity="0.35"/>
+      <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.46"/>
+      <stop offset="45%" stop-color="#D94552" stop-opacity="0.36"/>
       <stop offset="100%" stop-color="#FFF0DC" stop-opacity="0.28"/>
     </linearGradient>
 
@@ -29,12 +48,6 @@
       <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.35"/>
       <stop offset="55%" stop-color="#FFF0DC" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#FFF0DC" stop-opacity="0.02"/>
-    </linearGradient>
-
-    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.38"/>
-      <stop offset="55%" stop-color="#E52B3B" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#790B13" stop-opacity="0"/>
     </linearGradient>
 
     <linearGradient id="pillFill" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -49,25 +62,34 @@
 
     <linearGradient id="waveCream" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.15"/>
-      <stop offset="30%" stop-color="#FFF0DC" stop-opacity="0.95"/>
-      <stop offset="70%" stop-color="#FFE1BE" stop-opacity="0.9"/>
+      <stop offset="30%" stop-color="#FFF0DC" stop-opacity="0.96"/>
+      <stop offset="70%" stop-color="#FFE1BE" stop-opacity="0.92"/>
       <stop offset="100%" stop-color="#FFF0DC" stop-opacity="0.15"/>
     </linearGradient>
 
     <linearGradient id="waveCrimson" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FF6B6B" stop-opacity="0.1"/>
-      <stop offset="50%" stop-color="#FF7F73" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#FF8678" stop-opacity="0.75"/>
       <stop offset="100%" stop-color="#FF6B6B" stop-opacity="0.1"/>
     </linearGradient>
 
     <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.85" fill="#FFF0DC" fill-opacity="0.085"/>
+      <circle cx="2" cy="2" r="0.85" fill="#FFF0DC" fill-opacity="0.075"/>
     </pattern>
 
-    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="eyeGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="3.4" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 0.94 0 0 0  0 0 0.84 0 0  0 0 0 0.65 0" result="tinted"/>
+      <feMerge>
+        <feMergeNode in="tinted"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
@@ -81,6 +103,10 @@
       </feMerge>
     </filter>
 
+    <filter id="maskShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#110103" flood-opacity="0.75"/>
+    </filter>
+
     <clipPath id="cardClip">
       <rect x="0" y="0" width="960" height="540" rx="18"/>
     </clipPath>
@@ -89,12 +115,16 @@
       <rect x="46" y="394" width="868" height="24" rx="4"/>
     </clipPath>
 
+    <clipPath id="maskClip">
+      <path d="M 0 -74 C 33 -74, 54 -54, 55 -20 C 56 8, 46 35, 32 54 C 21 68, 10 76, 0 76 C -10 76, -21 68, -32 54 C -46 35, -56 8, -55 -20 C -54 -54, -33 -74, 0 -74 Z"/>
+    </clipPath>
+
     <style>
       .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Noto Sans', Roboto, Helvetica, Arial, sans-serif; }
       .mono { font-family: 'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
       .pill-text { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #FFF0DC; }
       .track-title { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 10px; font-weight: 700; letter-spacing: 1.1px; }
-      .radar-lbl { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 8.5px; font-weight: 600; fill: #FFF0DC; fill-opacity: 0.72; letter-spacing: 0.9px; }
+      .hud-lbl { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 8.5px; font-weight: 600; fill: #FFF0DC; fill-opacity: 0.72; letter-spacing: 0.9px; }
       .dock-text { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 11px; font-weight: 700; fill: #FFF0DC; letter-spacing: 1.5px; }
     </style>
   </defs>
@@ -102,12 +132,32 @@
   <g clip-path="url(#cardClip)">
     <!-- Base surfaces & glows -->
     <rect x="0" y="0" width="960" height="540" rx="18" fill="url(#bgGrad)"/>
-    <rect x="0" y="0" width="960" height="540" fill="url(#radarAura)"/>
+    <rect x="0" y="0" width="960" height="540" fill="url(#spiderAura)"/>
     <rect x="0" y="0" width="960" height="540" fill="url(#creamBloom)"/>
     <rect x="0" y="0" width="960" height="540" fill="url(#dotGrid)"/>
 
-    <!-- Decorative diagonal crimson sheen -->
-    <path d="M560 0 L960 0 L960 220 L740 0 Z" fill="#FFF0DC" fill-opacity="0.025"/>
+    <!-- Subtle top-right corner spider web silk -->
+    <g stroke="#FFF0DC" stroke-opacity="0.14" stroke-width="1" fill="none">
+      <line x1="960" y1="0" x2="770" y2="0"/>
+      <line x1="960" y1="0" x2="795" y2="62"/>
+      <line x1="960" y1="0" x2="840" y2="120"/>
+      <line x1="960" y1="0" x2="900" y2="165"/>
+      <line x1="960" y1="0" x2="960" y2="190"/>
+      <path d="M 906 0 Q 912 20, 915 26 Q 924 38, 932 45 Q 944 50, 960 54"/>
+      <path d="M 856 0 Q 868 32, 875 44 Q 890 64, 906 78 Q 928 88, 960 98"/>
+      <path d="M 806 0 Q 824 44, 836 62 Q 856 90, 882 112 Q 912 128, 960 144"/>
+    </g>
+
+    <!-- Subtle bottom-left corner spider web silk -->
+    <g stroke="#FFF0DC" stroke-opacity="0.12" stroke-width="1" fill="none">
+      <line x1="0" y1="540" x2="0" y2="390"/>
+      <line x1="0" y1="540" x2="54" y2="412"/>
+      <line x1="0" y1="540" x2="108" y2="452"/>
+      <line x1="0" y1="540" x2="152" y2="496"/>
+      <line x1="0" y1="540" x2="175" y2="540"/>
+      <path d="M 0 492 Q 16 490, 24 484 Q 36 496, 46 508 Q 52 522, 54 540"/>
+      <path d="M 0 446 Q 26 442, 42 434 Q 64 454, 82 474 Q 94 504, 102 540"/>
+    </g>
 
     <!-- Outer & inner HUD borders -->
     <rect x="1" y="1" width="958" height="538" rx="17.5" fill="none" stroke="url(#frameBorder)" stroke-width="1.4"/>
@@ -123,24 +173,39 @@
 
     <!-- Top status header -->
     <g>
-      <rect x="36" y="28" width="262" height="24" rx="12" fill="#290307" fill-opacity="0.86" stroke="#FFF0DC" stroke-opacity="0.32" stroke-width="1"/>
+      <rect x="36" y="28" width="212" height="24" rx="12" fill="#290307" fill-opacity="0.86" stroke="#FFF0DC" stroke-opacity="0.34" stroke-width="1"/>
       <circle cx="51" cy="40" r="3.4" fill="#FFF0DC" filter="url(#softGlow)">
         <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
       </circle>
-      <text x="63" y="43.5" class="mono" font-size="9.5" font-weight="700" fill="#FFF0DC" letter-spacing="1.2">SYSTEMS &amp; SECURITY OPS // RING-0</text>
+      <text x="63" y="43.5" class="mono" font-size="9.5" font-weight="700" fill="#FFF0DC" letter-spacing="1.2">SPIDER-NET OPS // RING-0</text>
 
-      <text x="924" y="43.5" text-anchor="end" class="mono" font-size="9" fill="#FFF0DC" fill-opacity="0.68" letter-spacing="1.1">CLEARANCE: LEVEL-5 · C++23 · BINARY HARDENED</text>
+      <text x="924" y="43.5" text-anchor="end" class="mono" font-size="9" fill="#FFF0DC" fill-opacity="0.68" letter-spacing="1.1">SPIDER-HUD v2.3 · C++23 · BINARY HARDENED</text>
       <line x1="36" y1="64" x2="924" y2="64" stroke="url(#dividerGrad)" stroke-width="1"/>
     </g>
 
     <!-- Identity & hero typography (left column) -->
     <g>
-      <!-- Hex emblem -->
-      <polygon points="48,80 57,85 57,95 48,100 39,95 39,85" fill="#790B13" stroke="#FFF0DC" stroke-width="1.2" stroke-opacity="0.88"/>
-      <circle cx="48" cy="90" r="2.6" fill="#FFF0DC"/>
+      <!-- Mini Spider emblem -->
+      <g transform="translate(48, 90)">
+        <circle cx="0" cy="0" r="11.5" fill="#790B13" stroke="#FFF0DC" stroke-width="1.1" stroke-opacity="0.85"/>
+        <!-- Spider body -->
+        <ellipse cx="0" cy="-2.8" rx="2.1" ry="2.2" fill="#FFF0DC"/>
+        <ellipse cx="0" cy="2.6" rx="2.8" ry="3.8" fill="#FFF0DC"/>
+        <!-- 8 symmetric legs -->
+        <g stroke="#FFF0DC" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M -2 -3.2 L -5.8 -6.6 L -7.4 -3.6"/>
+          <path d="M -2.2 -1.2 L -7.2 -2.8 L -8.6 0.6"/>
+          <path d="M -2.2 0.8 L -7.0 1.4 L -7.8 5.2"/>
+          <path d="M -1.8 2.8 L -5.4 5.8 L -4.4 8.2"/>
+          <path d="M 2 -3.2 L 5.8 -6.6 L 7.4 -3.6"/>
+          <path d="M 2.2 -1.2 L 7.2 -2.8 L 8.6 0.6"/>
+          <path d="M 2.2 0.8 L 7.0 1.4 L 7.8 5.2"/>
+          <path d="M 1.8 2.8 L 5.4 5.8 L 4.4 8.2"/>
+        </g>
+      </g>
 
-      <text x="66" y="93.5" class="mono" font-size="10.5" font-weight="700" fill="#FFF0DC" letter-spacing="2.2">DATDEPTRAIPROVIP</text>
-      <text x="234" y="93.5" class="mono" font-size="9.5" font-weight="600" fill="#FFD1B3" fill-opacity="0.82" letter-spacing="1.1">// FULL-STACK · C++23 · AUTOMATION</text>
+      <text x="68" y="93.5" class="mono" font-size="10.5" font-weight="700" fill="#FFF0DC" letter-spacing="2.2">DATDEPTRAIPROVIP</text>
+      <text x="236" y="93.5" class="mono" font-size="9.5" font-weight="600" fill="#FFD1B3" fill-opacity="0.82" letter-spacing="1.1">// FULL-STACK · C++23 · AUTOMATION</text>
 
       <!-- Main Vietnamese display name -->
       <text x="36" y="139" class="sans" font-size="40" font-weight="800" fill="#FFF0DC" letter-spacing="1.4" filter="url(#textGlow)">TRẦN THÀNH ĐẠT</text>
@@ -216,78 +281,146 @@
       </g>
     </g>
 
-    <!-- Right Column: Animated Crimson & Cream HUD Radar -->
+    <!-- Right Column: Spider-Man Tactical Web HUD -->
     <g transform="translate(744, 218)">
-      <!-- Background disc -->
-      <circle cx="0" cy="0" r="126" fill="#2A0307" fill-opacity="0.55" stroke="#FFF0DC" stroke-opacity="0.14" stroke-width="1"/>
+      <!-- Circular crimson backdrop disc -->
+      <circle cx="0" cy="0" r="124" fill="#2A0307" fill-opacity="0.62" stroke="#FFF0DC" stroke-opacity="0.18" stroke-width="1"/>
 
-      <!-- Crosshair axes -->
-      <line x1="-138" y1="0" x2="138" y2="0" stroke="#FFF0DC" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 5"/>
-      <line x1="0" y1="-138" x2="0" y2="138" stroke="#FFF0DC" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 5"/>
-      <line x1="-96" y1="-96" x2="96" y2="96" stroke="#FFF0DC" stroke-opacity="0.08" stroke-width="1"/>
-      <line x1="-96" y1="96" x2="96" y2="-96" stroke="#FFF0DC" stroke-opacity="0.08" stroke-width="1"/>
-
-      <!-- Outer rotating tick ring -->
+      <!-- Outer rotating Stark-HUD ring -->
       <g>
         <circle cx="0" cy="0" r="120" fill="none" stroke="#FFF0DC" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="2 8"/>
-        <circle cx="0" cy="0" r="110" fill="none" stroke="#E52B3B" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="36 24 14 28"/>
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="28s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="112" fill="none" stroke="#E8293A" stroke-opacity="0.58" stroke-width="1.5" stroke-dasharray="38 22 14 26"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/>
       </g>
 
-      <!-- Counter-rotating tactical ring -->
-      <g>
-        <circle cx="0" cy="0" r="88" fill="none" stroke="#FFF0DC" stroke-opacity="0.42" stroke-width="1.1" stroke-dasharray="48 18 10 22"/>
-        <circle cx="0" cy="0" r="64" fill="none" stroke="#FF8E7E" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="16 14"/>
-        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="18s" repeatCount="indefinite"/>
+      <!-- Radial Spider-Web inside reticle (12 spokes + 3 curved silk rings) -->
+      <g stroke="#FFF0DC" stroke-opacity="0.26" stroke-width="0.95" fill="none">
+        <!-- 12 radial spokes -->
+        <line x1="0" y1="-114" x2="0" y2="114"/>
+        <line x1="-114" y1="0" x2="114" y2="0"/>
+        <line x1="-57" y1="-98.7" x2="57" y2="98.7"/>
+        <line x1="-98.7" y1="-57" x2="98.7" y2="57"/>
+        <line x1="57" y1="-98.7" x2="-57" y2="98.7"/>
+        <line x1="98.7" y1="-57" x2="-98.7" y2="57"/>
+
+        <!-- Scalloped web ring r=74 -->
+        <path d="M 0 -74 Q 16 -64, 37 -64.1 Q 49 -49, 64.1 -37 Q 64 -16, 74 0 Q 64 16, 64.1 37 Q 49 49, 37 64.1 Q 16 64, 0 74 Q -16 64, -37 64.1 Q -49 49, -64.1 37 Q -64 16, -74 0 Q -64 -16, -64.1 -37 Q -49 -49, -37 -64.1 Q -16 -64, 0 -74 Z"/>
+        <!-- Scalloped web ring r=96 -->
+        <path d="M 0 -96 Q 21 -83, 48 -83.1 Q 63 -63, 83.1 -48 Q 83 -21, 96 0 Q 83 21, 83.1 48 Q 63 63, 48 83.1 Q 21 83, 0 96 Q -21 83, -48 83.1 Q -63 63, -83.1 48 Q -83 21, -96 0 Q -83 -21, -83.1 -48 Q -63 -63, -48 -83.1 Q -21 -83, 0 -96 Z"/>
+        <!-- Scalloped web ring r=114 -->
+        <path d="M 0 -114 Q 25 -99, 57 -98.7 Q 76 -76, 98.7 -57 Q 99 -25, 114 0 Q 99 25, 98.7 57 Q 76 76, 57 98.7 Q 25 99, 0 114 Q -25 99, -57 98.7 Q -76 76, -98.7 57 Q -99 25, -114 0 Q -99 -25, -98.7 -57 Q -76 -76, -57 -98.7 Q -25 -99, 0 -114 Z" stroke-opacity="0.18"/>
       </g>
 
-      <!-- Static inner rings -->
-      <circle cx="0" cy="0" r="42" fill="#790B13" fill-opacity="0.35" stroke="#FFF0DC" stroke-opacity="0.5" stroke-width="1.2"/>
-      <circle cx="0" cy="0" r="22" fill="#2A0307" fill-opacity="0.88" stroke="#FFF0DC" stroke-opacity="0.78" stroke-width="1.2"/>
+      <!-- Expanding Spider-Sense pulse ring -->
+      <circle cx="0" cy="0" r="58" fill="none" stroke="#FFF0DC" stroke-width="1.3">
+        <animate attributeName="r" values="54;118" dur="3.4s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-opacity" values="0.62;0" dur="3.4s" repeatCount="indefinite"/>
+      </circle>
 
-      <!-- Rotating radar sweep sector -->
-      <g>
-        <path d="M 0 0 L 0 -116 A 116 116 0 0 1 96 -65 Z" fill="url(#sweepGrad)"/>
-        <line x1="0" y1="0" x2="0" y2="-116" stroke="#FFF0DC" stroke-opacity="0.85" stroke-width="1.4" filter="url(#softGlow)"/>
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5.5s" repeatCount="indefinite"/>
+      <!-- Animated Spider-Sense zig-zag waves (top-left & top-right of head) -->
+      <g stroke="#FFF0DC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#softGlow)">
+        <!-- Left tingle waves -->
+        <path d="M -62 -56 L -72 -62 L -68 -72 L -79 -78">
+          <animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" repeatCount="indefinite"/>
+        </path>
+        <path d="M -71 -32 L -83 -36 L -80 -46 L -92 -50" stroke="#FF9E8A">
+          <animate attributeName="opacity" values="0.9;0.15;0.9" dur="1.8s" repeatCount="indefinite"/>
+        </path>
+        <!-- Right tingle waves -->
+        <path d="M 62 -56 L 72 -62 L 68 -72 L 79 -78">
+          <animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" repeatCount="indefinite"/>
+        </path>
+        <path d="M 71 -32 L 83 -36 L 80 -46 L 92 -50" stroke="#FF9E8A">
+          <animate attributeName="opacity" values="0.9;0.15;0.9" dur="1.8s" repeatCount="indefinite"/>
+        </path>
       </g>
 
-      <!-- Expanding pulse wave -->
-      <circle cx="0" cy="0" r="24" fill="none" stroke="#FFF0DC" stroke-width="1.3">
-        <animate attributeName="r" values="22;116" dur="3.6s" repeatCount="indefinite"/>
-        <animate attributeName="stroke-opacity" values="0.65;0" dur="3.6s" repeatCount="indefinite"/>
-      </circle>
+      <!-- Iconic Spider-Man Mask -->
+      <g filter="url(#maskShadow)">
+        <!-- Mask base silhouette -->
+        <path d="M 0 -74 C 33 -74, 54 -54, 55 -20 C 56 8, 46 35, 32 54 C 21 68, 10 76, 0 76 C -10 76, -21 68, -32 54 C -46 35, -56 8, -55 -20 C -54 -54, -33 -74, 0 -74 Z" fill="url(#maskGrad)" stroke="url(#maskRim)" stroke-width="1.4"/>
 
-      <!-- Blip targets -->
-      <circle cx="52" cy="-54" r="3.5" fill="#FFF0DC" filter="url(#softGlow)">
-        <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="-68" cy="34" r="3" fill="#FF8E7E" filter="url(#softGlow)">
-        <animate attributeName="opacity" values="1;0.25;1" dur="3.1s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="64" cy="48" r="2.8" fill="#FFF0DC" filter="url(#softGlow)">
-        <animate attributeName="opacity" values="0.25;0.95;0.25" dur="2.8s" repeatCount="indefinite"/>
-      </circle>
+        <!-- Mask facial webbing clipped cleanly to silhouette -->
+        <g clip-path="url(#maskClip)" fill="none">
+          <!-- Subtle crown specular sheen -->
+          <ellipse cx="-10" cy="-50" rx="28" ry="15" fill="#FFF0DC" fill-opacity="0.1"/>
+          <!-- Side cheek contour shading -->
+          <path d="M -56 -30 C -44 -20, -40 16, -22 66 L -60 72 Z" fill="#160204" fill-opacity="0.28"/>
+          <path d="M 56 -30 C 44 -20, 40 16, 22 66 L 60 72 Z" fill="#160204" fill-opacity="0.32"/>
 
-      <!-- Center core -->
-      <circle cx="0" cy="0" r="5" fill="#FFF0DC" filter="url(#softGlow)"/>
-      <text x="0" y="15" text-anchor="middle" class="mono" font-size="7" font-weight="700" fill="#FFF0DC" letter-spacing="0.8">RING-0</text>
-      <text x="0" y="-10" text-anchor="middle" class="mono" font-size="6.8" font-weight="700" fill="#FFE0C2" letter-spacing="0.7">C++23</text>
+          <!-- Facial web radial lines from nose bridge (0, -6) -->
+          <g stroke="#180204" stroke-width="1.35" stroke-opacity="0.86">
+            <line x1="0" y1="-6" x2="0" y2="-78"/>
+            <line x1="0" y1="-6" x2="26" y2="-76"/>
+            <line x1="0" y1="-6" x2="-26" y2="-76"/>
+            <line x1="0" y1="-6" x2="54" y2="-56"/>
+            <line x1="0" y1="-6" x2="-54" y2="-56"/>
+            <line x1="0" y1="-6" x2="62" y2="-18"/>
+            <line x1="0" y1="-6" x2="-62" y2="-18"/>
+            <line x1="0" y1="-6" x2="58" y2="24"/>
+            <line x1="0" y1="-6" x2="-58" y2="24"/>
+            <line x1="0" y1="-6" x2="40" y2="64"/>
+            <line x1="0" y1="-6" x2="-40" y2="64"/>
+            <line x1="0" y1="-6" x2="17" y2="78"/>
+            <line x1="0" y1="-6" x2="-17" y2="78"/>
+            <line x1="0" y1="-6" x2="0" y2="80"/>
+          </g>
+
+          <!-- Authentic inward-scalloped concentric facial web arcs curving toward (0, -6) -->
+          <g stroke="#180204" stroke-width="1.2" stroke-opacity="0.82">
+            <!-- Ring 1 (inner) -->
+            <path d="M -26 -14 Q -17 -20, -14 -24 Q -7 -24, 0 -28 Q 7 -24, 14 -24 Q 17 -20, 26 -14"/>
+            <path d="M -24 6 Q -16 8, -11 13 Q -5 12, 0 16 Q 5 12, 11 13 Q 16 8, 24 6"/>
+            <!-- Ring 2 (mid) -->
+            <path d="M -52 -20 Q -36 -31, -28 -36 Q -17 -37, -14 -44 Q -7 -41, 0 -47 Q 7 -41, 14 -44 Q 17 -37, 28 -36 Q 36 -31, 52 -20"/>
+            <path d="M -52 14 Q -36 16, -24 24 Q -14 24, -9 31 Q -4 29, 0 34 Q 4 29, 9 31 Q 14 24, 24 24 Q 36 16, 52 14"/>
+            <!-- Ring 3 (outer) -->
+            <path d="M -56 -40 Q -40 -48, -32 -54 Q -20 -55, -18 -62 Q -9 -59, 0 -65 Q 9 -59, 18 -62 Q 20 -55, 32 -54 Q 40 -48, 56 -40"/>
+            <path d="M -46 34 Q -32 36, -22 44 Q -13 44, -10 52 Q -5 50, 0 55 Q 5 50, 10 52 Q 13 44, 22 44 Q 32 36, 46 34"/>
+            <path d="M -32 56 Q -18 58, -12 66 Q -6 65, 0 69 Q 6 65, 12 66 Q 18 58, 32 56"/>
+          </g>
+
+          <!-- Subtle chin/jaw contour vignette -->
+          <path d="M -56 14 C -50 44, -28 74, 0 76 C 28 74, 50 44, 56 14 L 56 80 L -56 80 Z" fill="#180204" fill-opacity="0.22"/>
+        </g>
+
+        <!-- Expressive Iconic Spider-Man Lenses (Symmetrical Left & Right) -->
+        <!-- Right Eye -->
+        <g>
+          <!-- Bold dark mechanical eye frame -->
+          <path d="M 5 -4 C 18 -15, 34 -25, 50 -33 C 51 -14, 43 4, 27 12 C 15 16, 7 8, 5 -4 Z" fill="#130103" stroke="#FFF0DC" stroke-opacity="0.3" stroke-width="0.75"/>
+          <!-- Glowing warm cream inner lens -->
+          <path d="M 10.5 -2.5 C 20.5 -11, 33 -18.5, 44.5 -25 C 44 -12, 37.5 1, 25.5 6.8 C 17.5 9.8, 11.5 4.5, 10.5 -2.5 Z" fill="url(#lensGrad)" filter="url(#eyeGlow)">
+            <animate attributeName="opacity" values="0.92;1;0.92" dur="2.8s" repeatCount="indefinite"/>
+          </path>
+          <!-- Subtle Stark-tech shutter accent line -->
+          <path d="M 14.5 -2 L 40 -17.5" stroke="#790B13" stroke-opacity="0.16" stroke-width="0.9"/>
+        </g>
+
+        <!-- Left Eye (exact mirror) -->
+        <g transform="scale(-1, 1)">
+          <path d="M 5 -4 C 18 -15, 34 -25, 50 -33 C 51 -14, 43 4, 27 12 C 15 16, 7 8, 5 -4 Z" fill="#130103" stroke="#FFF0DC" stroke-opacity="0.3" stroke-width="0.75"/>
+          <path d="M 10.5 -2.5 C 20.5 -11, 33 -18.5, 44.5 -25 C 44 -12, 37.5 1, 25.5 6.8 C 17.5 9.8, 11.5 4.5, 10.5 -2.5 Z" fill="url(#lensGrad)" filter="url(#eyeGlow)">
+            <animate attributeName="opacity" values="0.92;1;0.92" dur="2.8s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 14.5 -2 L 40 -17.5" stroke="#790B13" stroke-opacity="0.16" stroke-width="0.9"/>
+        </g>
+      </g>
 
       <!-- Cardinal HUD callouts -->
-      <text x="0" y="-131" text-anchor="middle" class="radar-lbl">000° SECTOR_CRIMSON</text>
-      <text x="0" y="140" text-anchor="middle" class="radar-lbl">180° AUTOMATION</text>
-      <text x="-126" y="-68" text-anchor="end" class="radar-lbl">FULL-STACK</text>
-      <text x="126" y="-68" text-anchor="start" class="radar-lbl">HARDENING</text>
-      <text x="-126" y="76" text-anchor="end" class="radar-lbl">SEC_OPS</text>
-      <text x="126" y="76" text-anchor="start" class="radar-lbl">BINARY_DEF</text>
+      <text x="0" y="-131" text-anchor="middle" class="hud-lbl">000° SPIDER_SENSE</text>
+      <text x="0" y="140" text-anchor="middle" class="hud-lbl">180° WEB_AUTOMATION</text>
+      <text x="-126" y="-68" text-anchor="end" class="hud-lbl">FULL-STACK</text>
+      <text x="126" y="-68" text-anchor="start" class="hud-lbl">HARDENING</text>
+      <text x="-126" y="76" text-anchor="end" class="hud-lbl">SEC_OPS</text>
+      <text x="126" y="76" text-anchor="start" class="hud-lbl">BINARY_DEF</text>
     </g>
 
     <!-- Signal Telemetry Wave Strip -->
     <g>
       <rect x="36" y="376" width="888" height="46" rx="10" fill="#230306" fill-opacity="0.86" stroke="#FFF0DC" stroke-opacity="0.22" stroke-width="1"/>
-      <text x="50" y="391" class="mono" font-size="8.5" font-weight="700" fill="#FFF0DC" fill-opacity="0.85" letter-spacing="1.1">SIGNAL TELEMETRY // C++23 · BINARY HARDENING · FULL-STACK RUNTIME</text>
-      <text x="910" y="391" text-anchor="end" class="mono" font-size="8.5" fill="#FFD1B3" fill-opacity="0.78" letter-spacing="1">PALETTE: #790B13 × #FFF0DC · ZERO OVERHEAD</text>
+      <text x="50" y="391" class="mono" font-size="8.5" font-weight="700" fill="#FFF0DC" fill-opacity="0.85" letter-spacing="1.1">SPIDER-SENSE TELEMETRY // C++23 · BINARY HARDENING · FULL-STACK RUNTIME</text>
+      <text x="910" y="391" text-anchor="end" class="mono" font-size="8.5" fill="#FFD1B3" fill-opacity="0.78" letter-spacing="1">PALETTE: #790B13 × #FFF0DC · WEB-NET ACTIVE</text>
 
       <g clip-path="url(#waveClip)">
         <line x1="46" y1="406" x2="914" y2="406" stroke="#FFF0DC" stroke-opacity="0.1" stroke-width="1"/>
@@ -312,7 +445,6 @@
       <g transform="translate(84, 445)">
         <rect x="0" y="0" width="240" height="36" rx="18" fill="url(#dockBtnFill)" stroke="#FFF0DC" stroke-opacity="0.44" stroke-width="1.1"/>
         <circle cx="22" cy="18" r="3" fill="#FFF0DC" filter="url(#softGlow)"/>
-        <!-- Facebook icon -->
         <path d="M77 11.2h2.6v2.3H77.9c-.7 0-.9.3-.9 1v1.3h2.6l-.3 2.4H77v6.1h-2.7v-6.1h-1.9v-2.4h1.9v-1.7c0-2.1 1.2-2.9 2.7-2.9Z" fill="#FFF0DC"/>
         <text x="92" y="22" class="dock-text">FACEBOOK</text>
       </g>
@@ -321,7 +453,6 @@
       <g transform="translate(360, 445)">
         <rect x="0" y="0" width="240" height="36" rx="18" fill="url(#dockBtnFill)" stroke="#FF9E8A" stroke-opacity="0.52" stroke-width="1.1"/>
         <circle cx="22" cy="18" r="3" fill="#FF9E8A" filter="url(#softGlow)"/>
-        <!-- Telegram paper plane icon -->
         <path d="M68.5 17.8l13.4-5.2c.6-.2 1.2.1 1 .9l-2.3 10.7c-.2.7-.6.9-1.3.6l-3.6-2.7-1.7 1.7c-.2.2-.4.4-.8.4l.3-3.7 6.7-6c.3-.2-.1-.4-.4-.2l-8.3 5.2-3.6-1.1c-.8-.2-.8-.8.2-1.1Z" fill="#FFF0DC"/>
         <text x="94" y="22" class="dock-text">TELEGRAM</text>
       </g>
@@ -330,13 +461,12 @@
       <g transform="translate(636, 445)">
         <rect x="0" y="0" width="240" height="36" rx="18" fill="url(#dockBtnFill)" stroke="#FFF0DC" stroke-opacity="0.44" stroke-width="1.1"/>
         <circle cx="22" cy="18" r="3" fill="#FFF0DC" filter="url(#softGlow)"/>
-        <!-- Discord visor emblem -->
         <path d="M84.4 13.4a12.5 12.5 0 0 0-3.1-1c-.1.2-.3.6-.4.8a11.7 11.7 0 0 0-3.5 0c-.1-.2-.3-.6-.4-.8a12.5 12.5 0 0 0-3.1 1c-2 3-2.5 5.9-2.3 8.7 1.3 1 2.6 1.6 3.8 2 .3-.4.6-.9.8-1.4-.4-.2-.9-.4-1.3-.6l.3-.2c2.5 1.1 5.2 1.1 7.6 0l.3.2c-.4.2-.8.4-1.3.6.2.5.5 1 .8 1.4 1.2-.4 2.5-1 3.8-2 .3-3.3-.5-6.2-2.2-8.7Zm-7.6 6.9c-.7 0-1.3-.7-1.3-1.5s.6-1.5 1.3-1.5 1.3.7 1.3 1.5-.6 1.5-1.3 1.5Zm4.7 0c-.7 0-1.3-.7-1.3-1.5s.6-1.5 1.3-1.5 1.3.7 1.3 1.5-.6 1.5-1.3 1.5Z" fill="#FFF0DC"/>
         <text x="98" y="22" class="dock-text">DISCORD</text>
       </g>
     </g>
 
     <!-- Footer caption -->
-    <text x="480" y="516" text-anchor="middle" class="mono" font-size="8.5" fill="#FFF0DC" fill-opacity="0.54" letter-spacing="1.6">SOVEREIGN SYSTEMS SPECIFICATION · TRẦN THÀNH ĐẠT · #790B13 × #FFF0DC · DATDEPTRAIPROVIP © 2026</text>
+    <text x="480" y="516" text-anchor="middle" class="mono" font-size="8.5" fill="#FFF0DC" fill-opacity="0.54" letter-spacing="1.6">SPIDER-HUD SYSTEMS SPECIFICATION · TRẦN THÀNH ĐẠT · #790B13 × #FFF0DC · DATDEPTRAIPROVIP © 2026</text>
   </g>
 </svg>

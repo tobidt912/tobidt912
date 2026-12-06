@@ -220,6 +220,16 @@ def build_svg(
     <rect x="0" y="0" width="960" height="244" rx="18" fill="url(#tBgGrad)"/>
     <rect x="0" y="0" width="960" height="244" fill="url(#tDotGrid)"/>
 
+    <!-- Subtle top-right corner spider web silk -->
+    <g stroke="#FFF0DC" stroke-opacity="0.12" stroke-width="1" fill="none">
+      <line x1="960" y1="0" x2="830" y2="0"/>
+      <line x1="960" y1="0" x2="856" y2="54"/>
+      <line x1="960" y1="0" x2="896" y2="98"/>
+      <line x1="960" y1="0" x2="960" y2="124"/>
+      <path d="M 914 0 Q 920 18, 926 26 Q 940 36, 960 44"/>
+      <path d="M 872 0 Q 884 32, 898 48 Q 922 68, 960 82"/>
+    </g>
+
     <rect x="1" y="1" width="958" height="242" rx="17.5" fill="none" stroke="url(#tBorder)" stroke-width="1.4"/>
     <rect x="12" y="12" width="936" height="220" rx="13" fill="none" stroke="#FFF0DC" stroke-opacity="0.1" stroke-width="1"/>
 
@@ -235,7 +245,7 @@ def build_svg(
     <circle cx="43" cy="39" r="3.6" fill="#FFF0DC" filter="url(#tGlow)">
       <animate attributeName="opacity" values="1;0.32;1" dur="2.4s" repeatCount="indefinite"/>
     </circle>
-    <text x="56" y="42.5" class="mono" font-size="11" font-weight="700" fill="#FFF0DC" letter-spacing="1.4">LIVE TELEMETRY // GITHUB INFRASTRUCTURE</text>
+    <text x="56" y="42.5" class="mono" font-size="11" font-weight="700" fill="#FFF0DC" letter-spacing="1.4">LIVE TELEMETRY // SPIDER-NET INFRASTRUCTURE</text>
     <text x="924" y="42.5" text-anchor="end" class="mono" font-size="9.5" font-weight="600" fill="#FFF0DC" fill-opacity="0.68" letter-spacing="1">SYNCED · {html.escape(synced_utc)}</text>
     <line x1="36" y1="54" x2="924" y2="54" stroke="#FFF0DC" stroke-opacity="0.16" stroke-width="1"/>
 
