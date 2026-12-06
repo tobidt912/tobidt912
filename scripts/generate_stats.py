@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch live GitHub metrics and render assets/telemetry.svg."""
+"""Fetch live GitHub metrics and render 656x336 assets/telemetry.svg."""
 
 from __future__ import annotations
 
@@ -82,15 +82,11 @@ def collect_languages(repos: list[dict]) -> list[tuple[str, float]]:
             byte_totals[primary] = byte_totals.get(primary, 0) + 1
 
     if not byte_totals:
-        return [("JavaScript", 45.0), ("HTML", 30.0), ("CSS", 25.0)]
+        return [("JavaScript", 59.0), ("HTML", 32.0), ("CSS", 9.0)]
 
-    total = sum(byte_totals.values())
-    sorted_langs = sorted(byte_totals.items(), key=lambda kv: kv[1], reverse=True)[:6]
-    shown_total = sum(v for _, v in sorted_langs)
-    divisor = shown_total if shown_total > 0 else total
-
-    percentages = [(lang, round((val / divisor) * 100.0, 1)) for lang, val in sorted_langs]
-    return percentages
+    sorted_langs = sorted(byte_totals.items(), key=lambda kv: kv[1], reverse=True)[:5]
+    shown_total = sum(v for _, v in sorted_langs) or 1
+    return [(lang, round((val / shown_total) * 100.0, 1)) for lang, val in sorted_langs]
 
 
 def build_svg(
@@ -101,15 +97,15 @@ def build_svg(
     languages: list[tuple[str, float]],
     synced_utc: str,
 ) -> str:
-    bar_x = 36.0
-    bar_y = 178.0
-    bar_w = 888.0
+    bar_x = 30.0
+    bar_y = 274.0
+    bar_w = 596.0
     bar_h = 8.0
     gap = 4.0
 
     pct_sum = sum(p for _, p in languages) or 100.0
     usable_w = bar_w - gap * max(len(languages) - 1, 0)
-    min_seg_w = 22.0
+    min_seg_w = 20.0
 
     raw_widths = [max(min_seg_w, (pct / pct_sum) * usable_w) for _, pct in languages]
     scale = usable_w / sum(raw_widths) if raw_widths else 1.0
@@ -136,32 +132,31 @@ def build_svg(
         safe_lang = html.escape(lang)
         pct_label = f"{round(pct)}%"
         legend_items.append(
-            f'<g transform="translate({lx:.1f}, 208)">'
+            f'<g transform="translate({lx:.1f}, 304)">'
             f'<circle cx="4" cy="-3.5" r="3.4" fill="{color}"/>'
             f'<text x="14" y="0" class="lang-name">{safe_lang}</text>'
-            f'<text x="14" y="0" dx="{len(lang) * 6.6 + 10:.1f}" class="lang-pct">{pct_label}</text>'
+            f'<text x="14" y="0" dx="{len(lang) * 6.5 + 10:.1f}" class="lang-pct">{pct_label}</text>'
             f"</g>"
         )
 
     cards = [
-        ("TOTAL STARS", str(stars), "ACROSS PUBLIC REPOS", "#FFF0DC"),
-        ("FOLLOWERS", str(followers), "VERIFIED DEVELOPERS", "#FF9E8A"),
-        ("FLAGSHIP REPOS", str(flagship_repos), "PUBLIC PROJECTS", "#FF6E7A"),
-        ("COMMUNITY FORKS", str(forks), "ACTIVE ADOPTION", "#F3C37A"),
+        (30, 66, "TOTAL STARS", str(stars), "ACROSS PUBLIC REPOS", "#FFF0DC"),
+        (336, 66, "FOLLOWERS", str(followers), "VERIFIED DEVELOPERS", "#FF9E8A"),
+        (30, 168, "FLAGSHIP REPOS", str(flagship_repos), "PUBLIC PROJECTS", "#FF6E7A"),
+        (336, 168, "COMMUNITY FORKS", str(forks), "ACTIVE ADOPTION", "#F3C37A"),
     ]
 
-    card_w = 210
-    card_gap = 16
+    card_w = 290
+    card_h = 88
     card_blocks: list[str] = []
-    for idx, (label, value, sub, accent) in enumerate(cards):
-        cx = 36 + idx * (card_w + card_gap)
+    for cx, cy, label, value, sub, accent in cards:
         card_blocks.append(
-            f"""    <g transform="translate({cx}, 66)">
-      <rect x="0" y="0" width="{card_w}" height="96" rx="10" fill="url(#kpiFill)" stroke="#FFF0DC" stroke-opacity="0.18" stroke-width="1"/>
+            f"""    <g transform="translate({cx}, {cy})">
+      <rect x="0" y="0" width="{card_w}" height="{card_h}" rx="10" fill="url(#kpiFill)" stroke="#FFF0DC" stroke-opacity="0.18" stroke-width="1"/>
       <rect x="14" y="0" width="{card_w - 28}" height="2.4" rx="1.2" fill="{accent}"/>
-      <text x="16" y="25" class="kpi-label">{html.escape(label)}</text>
-      <text x="16" y="61" class="kpi-value">{html.escape(value)}</text>
-      <text x="16" y="81" class="kpi-sub" fill="{accent}">{html.escape(sub)}</text>
+      <text x="16" y="24" class="kpi-label">{html.escape(label)}</text>
+      <text x="16" y="57" class="kpi-value">{html.escape(value)}</text>
+      <text x="16" y="75" class="kpi-sub" fill="{accent}">{html.escape(sub)}</text>
     </g>"""
         )
 
@@ -169,7 +164,7 @@ def build_svg(
     bars_svg = "\n      ".join(bar_segments)
     legends_svg = "\n      ".join(legend_items)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="244" viewBox="0 0 960 244" role="img" aria-label="Live GitHub Telemetry for {html.escape(USERNAME)}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="656" height="336" viewBox="0 0 656 336" role="img" aria-label="Live GitHub Telemetry for {html.escape(USERNAME)}">
   <defs>
     <linearGradient id="tBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#220306"/>
@@ -202,14 +197,13 @@ def build_svg(
     </filter>
 
     <clipPath id="tClip">
-      <rect x="0" y="0" width="960" height="244" rx="18"/>
+      <rect x="0" y="0" width="656" height="336" rx="18"/>
     </clipPath>
 
     <style>
       .mono {{ font-family: 'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }}
-      .sans {{ font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Noto Sans', Roboto, Helvetica, Arial, sans-serif; }}
       .kpi-label {{ font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 9.5px; font-weight: 700; fill: #FFF0DC; fill-opacity: 0.72; letter-spacing: 1.1px; }}
-      .kpi-value {{ font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; font-size: 31px; font-weight: 800; fill: #FFF0DC; }}
+      .kpi-value {{ font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; font-size: 30px; font-weight: 800; fill: #FFF0DC; }}
       .kpi-sub {{ font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 8.5px; font-weight: 700; fill-opacity: 0.92; letter-spacing: 0.9px; }}
       .lang-name {{ font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 10px; font-weight: 700; fill: #FFF0DC; }}
       .lang-pct {{ font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 10px; font-weight: 600; fill: #FFF0DC; fill-opacity: 0.68; }}
@@ -217,39 +211,39 @@ def build_svg(
   </defs>
 
   <g clip-path="url(#tClip)">
-    <rect x="0" y="0" width="960" height="244" rx="18" fill="url(#tBgGrad)"/>
-    <rect x="0" y="0" width="960" height="244" fill="url(#tDotGrid)"/>
+    <rect x="0" y="0" width="656" height="336" rx="18" fill="url(#tBgGrad)"/>
+    <rect x="0" y="0" width="656" height="336" fill="url(#tDotGrid)"/>
 
     <!-- Subtle top-right corner spider web silk -->
     <g stroke="#FFF0DC" stroke-opacity="0.12" stroke-width="1" fill="none">
-      <line x1="960" y1="0" x2="830" y2="0"/>
-      <line x1="960" y1="0" x2="856" y2="54"/>
-      <line x1="960" y1="0" x2="896" y2="98"/>
-      <line x1="960" y1="0" x2="960" y2="124"/>
-      <path d="M 914 0 Q 920 18, 926 26 Q 940 36, 960 44"/>
-      <path d="M 872 0 Q 884 32, 898 48 Q 922 68, 960 82"/>
+      <line x1="656" y1="0" x2="536" y2="0"/>
+      <line x1="656" y1="0" x2="562" y2="54"/>
+      <line x1="656" y1="0" x2="600" y2="96"/>
+      <line x1="656" y1="0" x2="656" y2="122"/>
+      <path d="M 612 0 Q 618 18, 624 26 Q 638 36, 656 44"/>
+      <path d="M 572 0 Q 584 32, 598 48 Q 622 68, 656 82"/>
     </g>
 
-    <rect x="1" y="1" width="958" height="242" rx="17.5" fill="none" stroke="url(#tBorder)" stroke-width="1.4"/>
-    <rect x="12" y="12" width="936" height="220" rx="13" fill="none" stroke="#FFF0DC" stroke-opacity="0.1" stroke-width="1"/>
+    <rect x="1" y="1" width="654" height="334" rx="17.5" fill="none" stroke="url(#tBorder)" stroke-width="1.4"/>
+    <rect x="12" y="12" width="632" height="312" rx="13" fill="none" stroke="#FFF0DC" stroke-opacity="0.1" stroke-width="1"/>
 
     <!-- Corner crosshairs -->
     <g stroke="#FFF0DC" stroke-opacity="0.5" stroke-width="1.2">
       <line x1="20" y1="24" x2="28" y2="24"/><line x1="24" y1="20" x2="24" y2="28"/>
-      <line x1="932" y1="24" x2="940" y2="24"/><line x1="936" y1="20" x2="936" y2="28"/>
-      <line x1="20" y1="220" x2="28" y2="220"/><line x1="24" y1="216" x2="24" y2="224"/>
-      <line x1="932" y1="220" x2="940" y2="220"/><line x1="936" y1="216" x2="936" y2="224"/>
+      <line x1="628" y1="24" x2="636" y2="24"/><line x1="632" y1="20" x2="632" y2="28"/>
+      <line x1="20" y1="312" x2="28" y2="312"/><line x1="24" y1="308" x2="24" y2="316"/>
+      <line x1="628" y1="312" x2="636" y2="312"/><line x1="632" y1="308" x2="632" y2="316"/>
     </g>
 
     <!-- Header bar -->
-    <circle cx="43" cy="39" r="3.6" fill="#FFF0DC" filter="url(#tGlow)">
+    <circle cx="38" cy="39" r="3.6" fill="#FFF0DC" filter="url(#tGlow)">
       <animate attributeName="opacity" values="1;0.32;1" dur="2.4s" repeatCount="indefinite"/>
     </circle>
-    <text x="56" y="42.5" class="mono" font-size="11" font-weight="700" fill="#FFF0DC" letter-spacing="1.4">LIVE TELEMETRY // SPIDER-NET INFRASTRUCTURE</text>
-    <text x="924" y="42.5" text-anchor="end" class="mono" font-size="9.5" font-weight="600" fill="#FFF0DC" fill-opacity="0.68" letter-spacing="1">SYNCED · {html.escape(synced_utc)}</text>
-    <line x1="36" y1="54" x2="924" y2="54" stroke="#FFF0DC" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="51" y="42.5" class="mono" font-size="11" font-weight="700" fill="#FFF0DC" letter-spacing="1.3">LIVE TELEMETRY // SPIDER-NET</text>
+    <text x="626" y="42.5" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="#FFF0DC" fill-opacity="0.68" letter-spacing="0.9">SYNCED · {html.escape(synced_utc)}</text>
+    <line x1="30" y1="54" x2="626" y2="54" stroke="#FFF0DC" stroke-opacity="0.16" stroke-width="1"/>
 
-    <!-- KPI Grid -->
+    <!-- 2x2 KPI Grid -->
 {cards_svg}
 
     <!-- Language Distribution Bar -->
