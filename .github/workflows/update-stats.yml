@@ -1,4 +1,4 @@
-name: Update Live Telemetry & Snake
+name: Update Live Telemetry, Snake & 3D Contrib
 
 on:
   schedule:
@@ -9,7 +9,10 @@ on:
       - main
     paths-ignore:
       - "assets/telemetry-noir.svg"
+      - "assets/activity-noir.svg"
+      - "assets/repo-*.svg"
       - "assets/snake-noir.svg"
+      - "profile-3d-contrib/noir-3d.svg"
 
 permissions:
   contents: write
@@ -30,15 +33,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate live telemetry SVG (diff-only on schedule)
+      - name: Generate live telemetry, top repos, and 30d activity SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
           FORCE_UPDATE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
         run: python scripts/generate_stats.py
 
-      - name: Check if contribution snake sync is due
-        id: snake_check
+      - name: Check if heavy graphs (snake & 3D contrib) are due
+        id: graphs_check
         run: |
           HOUR=$(date -u +%H)
           MIN=$(date -u +%M)
@@ -49,17 +52,25 @@ jobs:
           fi
 
       - name: Generate GitHub contribution snake
-        if: steps.snake_check.outputs.run == 'true'
+        if: steps.graphs_check.outputs.run == 'true'
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             assets/snake-noir.svg?color_snake=#FFFFFF&color_dots=#16181D,#3A3F4B,#6C7382,#B0B7C4,#FFFFFF
 
-      - name: Commit updated telemetry and snake SVGs
+      - name: Generate 3D monochrome contribution graph
+        if: steps.graphs_check.outputs.run == 'true'
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: "conf/profile-3d.json"
+
+      - name: Commit updated profile assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/telemetry-noir.svg assets/snake-noir.svg
-          git diff --staged --quiet || git commit -m "chore: sync live telemetry and snake"
+          git add README.md assets/telemetry-noir.svg assets/activity-noir.svg assets/repo-*.svg assets/snake-noir.svg profile-3d-contrib/noir-3d.svg
+          git diff --staged --quiet || git commit -m "chore: sync live telemetry, repos, snake and 3d contrib"
           git push

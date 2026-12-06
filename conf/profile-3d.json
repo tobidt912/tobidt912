@@ -1,0 +1,19 @@
+[
+  {
+    "type": "normal",
+    "fileName": "noir-3d.svg",
+    "backgroundColor": "#08090c",
+    "foregroundColor": "#ffffff",
+    "strongColor": "#ffffff",
+    "weakColor": "#9ca3af",
+    "radarColor": "#ffffff",
+    "growingAnimation": true,
+    "contribColors": [
+      "#16181d",
+      "#3a3f4b",
+      "#6c7382",
+      "#b0b7c4",
+      "#ffffff"
+    ]
+  }
+]
