@@ -1,0 +1,342 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Trần Thành Đạt — Full-Stack, Systems &amp; Security Researcher">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#220306"/>
+      <stop offset="42%" stop-color="#53070D"/>
+      <stop offset="78%" stop-color="#790B13"/>
+      <stop offset="100%" stop-color="#300408"/>
+    </linearGradient>
+
+    <radialGradient id="radarAura" cx="78%" cy="42%" r="36%">
+      <stop offset="0%" stop-color="#B81825" stop-opacity="0.62"/>
+      <stop offset="48%" stop-color="#790B13" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#220306" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="creamBloom" cx="14%" cy="16%" r="38%">
+      <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#FFF0DC" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#FFF0DC" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="frameBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#D94552" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFF0DC" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <linearGradient id="dividerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#FFF0DC" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFF0DC" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#E52B3B" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#790B13" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="pillFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#35050A" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#1E0205" stop-opacity="0.96"/>
+    </linearGradient>
+
+    <linearGradient id="dockBtnFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A070D" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#270307" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <linearGradient id="waveCream" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.15"/>
+      <stop offset="30%" stop-color="#FFF0DC" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#FFE1BE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFF0DC" stop-opacity="0.15"/>
+    </linearGradient>
+
+    <linearGradient id="waveCrimson" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF6B6B" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#FF7F73" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF6B6B" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="#FFF0DC" fill-opacity="0.085"/>
+    </pattern>
+
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="textGlow" x="-10%" y="-20%" width="120%" height="140%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 0.85 0 0 0  0 0 0.72 0 0  0 0 0 0.38 0" result="tinted"/>
+      <feMerge>
+        <feMergeNode in="tinted"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="960" height="540" rx="18"/>
+    </clipPath>
+
+    <clipPath id="waveClip">
+      <rect x="46" y="394" width="868" height="24" rx="4"/>
+    </clipPath>
+
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Noto Sans', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+      .pill-text { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #FFF0DC; }
+      .track-title { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 10px; font-weight: 700; letter-spacing: 1.1px; }
+      .radar-lbl { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 8.5px; font-weight: 600; fill: #FFF0DC; fill-opacity: 0.72; letter-spacing: 0.9px; }
+      .dock-text { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 11px; font-weight: 700; fill: #FFF0DC; letter-spacing: 1.5px; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Base surfaces & glows -->
+    <rect x="0" y="0" width="960" height="540" rx="18" fill="url(#bgGrad)"/>
+    <rect x="0" y="0" width="960" height="540" fill="url(#radarAura)"/>
+    <rect x="0" y="0" width="960" height="540" fill="url(#creamBloom)"/>
+    <rect x="0" y="0" width="960" height="540" fill="url(#dotGrid)"/>
+
+    <!-- Decorative diagonal crimson sheen -->
+    <path d="M560 0 L960 0 L960 220 L740 0 Z" fill="#FFF0DC" fill-opacity="0.025"/>
+
+    <!-- Outer & inner HUD borders -->
+    <rect x="1" y="1" width="958" height="538" rx="17.5" fill="none" stroke="url(#frameBorder)" stroke-width="1.4"/>
+    <rect x="12" y="12" width="936" height="516" rx="13" fill="none" stroke="#FFF0DC" stroke-opacity="0.1" stroke-width="1"/>
+
+    <!-- Corner crosshairs -->
+    <g stroke="#FFF0DC" stroke-opacity="0.52" stroke-width="1.2">
+      <line x1="20" y1="24" x2="28" y2="24"/><line x1="24" y1="20" x2="24" y2="28"/>
+      <line x1="932" y1="24" x2="940" y2="24"/><line x1="936" y1="20" x2="936" y2="28"/>
+      <line x1="20" y1="516" x2="28" y2="516"/><line x1="24" y1="512" x2="24" y2="520"/>
+      <line x1="932" y1="516" x2="940" y2="516"/><line x1="936" y1="512" x2="936" y2="520"/>
+    </g>
+
+    <!-- Top status header -->
+    <g>
+      <rect x="36" y="28" width="262" height="24" rx="12" fill="#290307" fill-opacity="0.86" stroke="#FFF0DC" stroke-opacity="0.32" stroke-width="1"/>
+      <circle cx="51" cy="40" r="3.4" fill="#FFF0DC" filter="url(#softGlow)">
+        <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="63" y="43.5" class="mono" font-size="9.5" font-weight="700" fill="#FFF0DC" letter-spacing="1.2">SYSTEMS &amp; SECURITY OPS // RING-0</text>
+
+      <text x="924" y="43.5" text-anchor="end" class="mono" font-size="9" fill="#FFF0DC" fill-opacity="0.68" letter-spacing="1.1">CLEARANCE: LEVEL-5 · C++23 · BINARY HARDENED</text>
+      <line x1="36" y1="64" x2="924" y2="64" stroke="url(#dividerGrad)" stroke-width="1"/>
+    </g>
+
+    <!-- Identity & hero typography (left column) -->
+    <g>
+      <!-- Hex emblem -->
+      <polygon points="48,80 57,85 57,95 48,100 39,95 39,85" fill="#790B13" stroke="#FFF0DC" stroke-width="1.2" stroke-opacity="0.88"/>
+      <circle cx="48" cy="90" r="2.6" fill="#FFF0DC"/>
+
+      <text x="66" y="93.5" class="mono" font-size="10.5" font-weight="700" fill="#FFF0DC" letter-spacing="2.2">DATDEPTRAIPROVIP</text>
+      <text x="234" y="93.5" class="mono" font-size="9.5" font-weight="600" fill="#FFD1B3" fill-opacity="0.82" letter-spacing="1.1">// FULL-STACK · C++23 · AUTOMATION</text>
+
+      <!-- Main Vietnamese display name -->
+      <text x="36" y="139" class="sans" font-size="40" font-weight="800" fill="#FFF0DC" letter-spacing="1.4" filter="url(#textGlow)">TRẦN THÀNH ĐẠT</text>
+
+      <!-- Primary role subtitle -->
+      <text x="36" y="165" class="mono" font-size="11.5" font-weight="700" fill="#FFE0C2" letter-spacing="1.3">FULL-STACK · SYSTEMS &amp; SECURITY RESEARCHER</text>
+
+      <!-- Tagline -->
+      <text x="36" y="187" class="sans" font-size="11.5" font-style="italic" fill="#FFF0DC" fill-opacity="0.78">"C++23, Binary Hardening &amp; Automation — crafting resilient web &amp; low-level systems."</text>
+    </g>
+
+    <!-- Skill Tracks -->
+    <!-- Track 01 -->
+    <g transform="translate(36, 210)">
+      <polygon points="4,0 8,4 4,8 0,4" fill="#FFF0DC"/>
+      <text x="15" y="7.5" class="track-title" fill="#FFF0DC">01 // FULL-STACK WEB ENGINEERING</text>
+
+      <g transform="translate(0, 15)">
+        <rect x="0" y="0" width="90" height="24" rx="6" fill="url(#pillFill)" stroke="#FFF0DC" stroke-opacity="0.3" stroke-width="1"/>
+        <text x="45" y="15.5" text-anchor="middle" class="pill-text">JavaScript</text>
+
+        <rect x="98" y="0" width="66" height="24" rx="6" fill="url(#pillFill)" stroke="#FFF0DC" stroke-opacity="0.3" stroke-width="1"/>
+        <text x="131" y="15.5" text-anchor="middle" class="pill-text">HTML5</text>
+
+        <rect x="172" y="0" width="60" height="24" rx="6" fill="url(#pillFill)" stroke="#FFF0DC" stroke-opacity="0.3" stroke-width="1"/>
+        <text x="202" y="15.5" text-anchor="middle" class="pill-text">CSS3</text>
+
+        <rect x="240" y="0" width="124" height="24" rx="6" fill="url(#pillFill)" stroke="#FFF0DC" stroke-opacity="0.3" stroke-width="1"/>
+        <text x="302" y="15.5" text-anchor="middle" class="pill-text">Web Architecture</text>
+
+        <rect x="372" y="0" width="106" height="24" rx="6" fill="url(#pillFill)" stroke="#FFF0DC" stroke-opacity="0.3" stroke-width="1"/>
+        <text x="425" y="15.5" text-anchor="middle" class="pill-text">Full-Stack UI</text>
+      </g>
+    </g>
+
+    <!-- Track 02 -->
+    <g transform="translate(36, 264)">
+      <polygon points="4,0 8,4 4,8 0,4" fill="#FF9E8A"/>
+      <text x="15" y="7.5" class="track-title" fill="#FFE2C8">02 // SYSTEMS &amp; BINARY HARDENING</text>
+
+      <g transform="translate(0, 15)">
+        <rect x="0" y="0" width="104" height="24" rx="6" fill="url(#pillFill)" stroke="#FF9E8A" stroke-opacity="0.4" stroke-width="1"/>
+        <text x="52" y="15.5" text-anchor="middle" class="pill-text">Modern C++23</text>
+
+        <rect x="112" y="0" width="122" height="24" rx="6" fill="url(#pillFill)" stroke="#FF9E8A" stroke-opacity="0.4" stroke-width="1"/>
+        <text x="173" y="15.5" text-anchor="middle" class="pill-text">Binary Hardening</text>
+
+        <rect x="242" y="0" width="106" height="24" rx="6" fill="url(#pillFill)" stroke="#FF9E8A" stroke-opacity="0.4" stroke-width="1"/>
+        <text x="295" y="15.5" text-anchor="middle" class="pill-text">Memory Safety</text>
+
+        <rect x="356" y="0" width="122" height="24" rx="6" fill="url(#pillFill)" stroke="#FF9E8A" stroke-opacity="0.4" stroke-width="1"/>
+        <text x="417" y="15.5" text-anchor="middle" class="pill-text">Low-Level Core</text>
+      </g>
+    </g>
+
+    <!-- Track 03 -->
+    <g transform="translate(36, 318)">
+      <polygon points="4,0 8,4 4,8 0,4" fill="#FF6B73"/>
+      <text x="15" y="7.5" class="track-title" fill="#FFD3C2">03 // SECURITY RESEARCH &amp; AUTOMATION</text>
+
+      <g transform="translate(0, 15)">
+        <rect x="0" y="0" width="128" height="24" rx="6" fill="url(#pillFill)" stroke="#FF6B73" stroke-opacity="0.42" stroke-width="1"/>
+        <text x="64" y="15.5" text-anchor="middle" class="pill-text">Security Research</text>
+
+        <rect x="136" y="0" width="92" height="24" rx="6" fill="url(#pillFill)" stroke="#FF6B73" stroke-opacity="0.42" stroke-width="1"/>
+        <text x="182" y="15.5" text-anchor="middle" class="pill-text">Automation</text>
+
+        <rect x="236" y="0" width="114" height="24" rx="6" fill="url(#pillFill)" stroke="#FF6B73" stroke-opacity="0.42" stroke-width="1"/>
+        <text x="293" y="15.5" text-anchor="middle" class="pill-text">Systems Defense</text>
+
+        <rect x="358" y="0" width="120" height="24" rx="6" fill="url(#pillFill)" stroke="#FF6B73" stroke-opacity="0.42" stroke-width="1"/>
+        <text x="418" y="15.5" text-anchor="middle" class="pill-text">Toolchain Ops</text>
+      </g>
+    </g>
+
+    <!-- Right Column: Animated Crimson & Cream HUD Radar -->
+    <g transform="translate(744, 218)">
+      <!-- Background disc -->
+      <circle cx="0" cy="0" r="126" fill="#2A0307" fill-opacity="0.55" stroke="#FFF0DC" stroke-opacity="0.14" stroke-width="1"/>
+
+      <!-- Crosshair axes -->
+      <line x1="-138" y1="0" x2="138" y2="0" stroke="#FFF0DC" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 5"/>
+      <line x1="0" y1="-138" x2="0" y2="138" stroke="#FFF0DC" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 5"/>
+      <line x1="-96" y1="-96" x2="96" y2="96" stroke="#FFF0DC" stroke-opacity="0.08" stroke-width="1"/>
+      <line x1="-96" y1="96" x2="96" y2="-96" stroke="#FFF0DC" stroke-opacity="0.08" stroke-width="1"/>
+
+      <!-- Outer rotating tick ring -->
+      <g>
+        <circle cx="0" cy="0" r="120" fill="none" stroke="#FFF0DC" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="2 8"/>
+        <circle cx="0" cy="0" r="110" fill="none" stroke="#E52B3B" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="36 24 14 28"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="28s" repeatCount="indefinite"/>
+      </g>
+
+      <!-- Counter-rotating tactical ring -->
+      <g>
+        <circle cx="0" cy="0" r="88" fill="none" stroke="#FFF0DC" stroke-opacity="0.42" stroke-width="1.1" stroke-dasharray="48 18 10 22"/>
+        <circle cx="0" cy="0" r="64" fill="none" stroke="#FF8E7E" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="16 14"/>
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="18s" repeatCount="indefinite"/>
+      </g>
+
+      <!-- Static inner rings -->
+      <circle cx="0" cy="0" r="42" fill="#790B13" fill-opacity="0.35" stroke="#FFF0DC" stroke-opacity="0.5" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="22" fill="#2A0307" fill-opacity="0.88" stroke="#FFF0DC" stroke-opacity="0.78" stroke-width="1.2"/>
+
+      <!-- Rotating radar sweep sector -->
+      <g>
+        <path d="M 0 0 L 0 -116 A 116 116 0 0 1 96 -65 Z" fill="url(#sweepGrad)"/>
+        <line x1="0" y1="0" x2="0" y2="-116" stroke="#FFF0DC" stroke-opacity="0.85" stroke-width="1.4" filter="url(#softGlow)"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5.5s" repeatCount="indefinite"/>
+      </g>
+
+      <!-- Expanding pulse wave -->
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#FFF0DC" stroke-width="1.3">
+        <animate attributeName="r" values="22;116" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-opacity" values="0.65;0" dur="3.6s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Blip targets -->
+      <circle cx="52" cy="-54" r="3.5" fill="#FFF0DC" filter="url(#softGlow)">
+        <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="-68" cy="34" r="3" fill="#FF8E7E" filter="url(#softGlow)">
+        <animate attributeName="opacity" values="1;0.25;1" dur="3.1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="64" cy="48" r="2.8" fill="#FFF0DC" filter="url(#softGlow)">
+        <animate attributeName="opacity" values="0.25;0.95;0.25" dur="2.8s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Center core -->
+      <circle cx="0" cy="0" r="5" fill="#FFF0DC" filter="url(#softGlow)"/>
+      <text x="0" y="15" text-anchor="middle" class="mono" font-size="7" font-weight="700" fill="#FFF0DC" letter-spacing="0.8">RING-0</text>
+      <text x="0" y="-10" text-anchor="middle" class="mono" font-size="6.8" font-weight="700" fill="#FFE0C2" letter-spacing="0.7">C++23</text>
+
+      <!-- Cardinal HUD callouts -->
+      <text x="0" y="-131" text-anchor="middle" class="radar-lbl">000° SECTOR_CRIMSON</text>
+      <text x="0" y="140" text-anchor="middle" class="radar-lbl">180° AUTOMATION</text>
+      <text x="-126" y="-68" text-anchor="end" class="radar-lbl">FULL-STACK</text>
+      <text x="126" y="-68" text-anchor="start" class="radar-lbl">HARDENING</text>
+      <text x="-126" y="76" text-anchor="end" class="radar-lbl">SEC_OPS</text>
+      <text x="126" y="76" text-anchor="start" class="radar-lbl">BINARY_DEF</text>
+    </g>
+
+    <!-- Signal Telemetry Wave Strip -->
+    <g>
+      <rect x="36" y="376" width="888" height="46" rx="10" fill="#230306" fill-opacity="0.86" stroke="#FFF0DC" stroke-opacity="0.22" stroke-width="1"/>
+      <text x="50" y="391" class="mono" font-size="8.5" font-weight="700" fill="#FFF0DC" fill-opacity="0.85" letter-spacing="1.1">SIGNAL TELEMETRY // C++23 · BINARY HARDENING · FULL-STACK RUNTIME</text>
+      <text x="910" y="391" text-anchor="end" class="mono" font-size="8.5" fill="#FFD1B3" fill-opacity="0.78" letter-spacing="1">PALETTE: #790B13 × #FFF0DC · ZERO OVERHEAD</text>
+
+      <g clip-path="url(#waveClip)">
+        <line x1="46" y1="406" x2="914" y2="406" stroke="#FFF0DC" stroke-opacity="0.1" stroke-width="1"/>
+        <!-- Animated Cream Primary Wave -->
+        <g>
+          <path d="M 0 406 C 35 397, 75 415, 110 406 C 145 397, 185 415, 220 406 C 255 397, 295 415, 330 406 C 365 397, 405 415, 440 406 C 475 397, 515 415, 550 406 C 585 397, 625 415, 660 406 C 695 397, 735 415, 770 406 C 805 397, 845 415, 880 406 C 915 397, 955 415, 990 406 C 1025 397, 1065 415, 1100 406 C 1135 397, 1175 415, 1210 406" fill="none" stroke="url(#waveCream)" stroke-width="1.6"/>
+          <animateTransform attributeName="transform" type="translate" from="0 0" to="-220 0" dur="4.2s" repeatCount="indefinite"/>
+        </g>
+        <!-- Animated Crimson Harmonic Wave -->
+        <g>
+          <path d="M 0 406 C 28 413, 62 399, 90 406 C 118 413, 152 399, 180 406 C 208 413, 242 399, 270 406 C 298 413, 332 399, 360 406 C 388 413, 422 399, 450 406 C 478 413, 512 399, 540 406 C 568 413, 602 399, 630 406 C 658 413, 692 399, 720 406 C 748 413, 782 399, 810 406 C 838 413, 872 399, 900 406 C 928 413, 962 399, 990 406 C 1018 413, 1052 399, 1080 406 C 1108 413, 1142 399, 1170 406" fill="none" stroke="url(#waveCrimson)" stroke-width="1.2"/>
+          <animateTransform attributeName="transform" type="translate" from="0 0" to="-180 0" dur="3.4s" repeatCount="indefinite"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Bottom Social Dock: Facebook, Telegram, Discord -->
+    <g>
+      <rect x="36" y="436" width="888" height="54" rx="27" fill="#210205" fill-opacity="0.82" stroke="#FFF0DC" stroke-opacity="0.26" stroke-width="1"/>
+
+      <!-- Facebook Pill -->
+      <g transform="translate(84, 445)">
+        <rect x="0" y="0" width="240" height="36" rx="18" fill="url(#dockBtnFill)" stroke="#FFF0DC" stroke-opacity="0.44" stroke-width="1.1"/>
+        <circle cx="22" cy="18" r="3" fill="#FFF0DC" filter="url(#softGlow)"/>
+        <!-- Facebook icon -->
+        <path d="M77 11.2h2.6v2.3H77.9c-.7 0-.9.3-.9 1v1.3h2.6l-.3 2.4H77v6.1h-2.7v-6.1h-1.9v-2.4h1.9v-1.7c0-2.1 1.2-2.9 2.7-2.9Z" fill="#FFF0DC"/>
+        <text x="92" y="22" class="dock-text">FACEBOOK</text>
+      </g>
+
+      <!-- Telegram Pill -->
+      <g transform="translate(360, 445)">
+        <rect x="0" y="0" width="240" height="36" rx="18" fill="url(#dockBtnFill)" stroke="#FF9E8A" stroke-opacity="0.52" stroke-width="1.1"/>
+        <circle cx="22" cy="18" r="3" fill="#FF9E8A" filter="url(#softGlow)"/>
+        <!-- Telegram paper plane icon -->
+        <path d="M68.5 17.8l13.4-5.2c.6-.2 1.2.1 1 .9l-2.3 10.7c-.2.7-.6.9-1.3.6l-3.6-2.7-1.7 1.7c-.2.2-.4.4-.8.4l.3-3.7 6.7-6c.3-.2-.1-.4-.4-.2l-8.3 5.2-3.6-1.1c-.8-.2-.8-.8.2-1.1Z" fill="#FFF0DC"/>
+        <text x="94" y="22" class="dock-text">TELEGRAM</text>
+      </g>
+
+      <!-- Discord Pill -->
+      <g transform="translate(636, 445)">
+        <rect x="0" y="0" width="240" height="36" rx="18" fill="url(#dockBtnFill)" stroke="#FFF0DC" stroke-opacity="0.44" stroke-width="1.1"/>
+        <circle cx="22" cy="18" r="3" fill="#FFF0DC" filter="url(#softGlow)"/>
+        <!-- Discord visor emblem -->
+        <path d="M84.4 13.4a12.5 12.5 0 0 0-3.1-1c-.1.2-.3.6-.4.8a11.7 11.7 0 0 0-3.5 0c-.1-.2-.3-.6-.4-.8a12.5 12.5 0 0 0-3.1 1c-2 3-2.5 5.9-2.3 8.7 1.3 1 2.6 1.6 3.8 2 .3-.4.6-.9.8-1.4-.4-.2-.9-.4-1.3-.6l.3-.2c2.5 1.1 5.2 1.1 7.6 0l.3.2c-.4.2-.8.4-1.3.6.2.5.5 1 .8 1.4 1.2-.4 2.5-1 3.8-2 .3-3.3-.5-6.2-2.2-8.7Zm-7.6 6.9c-.7 0-1.3-.7-1.3-1.5s.6-1.5 1.3-1.5 1.3.7 1.3 1.5-.6 1.5-1.3 1.5Zm4.7 0c-.7 0-1.3-.7-1.3-1.5s.6-1.5 1.3-1.5 1.3.7 1.3 1.5-.6 1.5-1.3 1.5Z" fill="#FFF0DC"/>
+        <text x="98" y="22" class="dock-text">DISCORD</text>
+      </g>
+    </g>
+
+    <!-- Footer caption -->
+    <text x="480" y="516" text-anchor="middle" class="mono" font-size="8.5" fill="#FFF0DC" fill-opacity="0.54" letter-spacing="1.6">SOVEREIGN SYSTEMS SPECIFICATION · TRẦN THÀNH ĐẠT · #790B13 × #FFF0DC · DATDEPTRAIPROVIP © 2026</text>
+  </g>
+</svg>
