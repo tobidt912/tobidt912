@@ -178,8 +178,8 @@
         </g>
       </g>
 
-      <text x="68" y="93.5" class="mono" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="2.2">TOBIDT912</text>
-      <text x="166" y="93.5" class="mono" font-size="9.5" font-weight="600" fill="#B8C0CC" letter-spacing="1.1">// FULL-STACK · C++23 · AUTOMATION</text>
+      <text x="68" y="93.5" class="mono" font-size="10.5" font-weight="700" fill="#FFFFFF" letter-spacing="2.2">TOBIDT0912</text>
+      <text x="176" y="93.5" class="mono" font-size="9.5" font-weight="600" fill="#B8C0CC" letter-spacing="1.1">// FULL-STACK · C++23 · AUTOMATION</text>
 
       <!-- Main Vietnamese display name -->
       <text x="36" y="139" class="sans" font-size="40" font-weight="800" fill="#FFFFFF" letter-spacing="1.4" filter="url(#textGlow)">TRẦN THÀNH ĐẠT</text>
@@ -300,6 +300,6 @@
     </g>
 
     <!-- Footer caption -->
-    <text x="480" y="446" text-anchor="middle" class="mono" font-size="8.5" fill="#D1D5DB" fill-opacity="0.52" letter-spacing="1.6">SYMBIOTE HUD SPECIFICATION · TRẦN THÀNH ĐẠT · #000000 × #FFFFFF · TOBIDT912 © 2026</text>
+    <text x="480" y="446" text-anchor="middle" class="mono" font-size="8.5" fill="#D1D5DB" fill-opacity="0.52" letter-spacing="1.6">SYMBIOTE HUD SPECIFICATION · TRẦN THÀNH ĐẠT · #000000 × #FFFFFF · TOBIDT0912 © 2026</text>
   </g>
 </svg>
