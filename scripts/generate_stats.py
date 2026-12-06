@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-USERNAME = os.environ.get("GITHUB_USERNAME", "tobidt0912").strip()
+USERNAME = os.environ.get("GITHUB_USERNAME", "tobidt912").strip()
 TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 OUTPUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "telemetry.svg"
 
