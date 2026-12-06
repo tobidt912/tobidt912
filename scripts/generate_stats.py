@@ -17,12 +17,12 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 OUTPUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "telemetry.svg"
 
 LANG_PALETTE = [
-    "#FFF0DC",
-    "#FF9E8A",
-    "#FF6E7A",
-    "#F3C37A",
-    "#D97B8A",
-    "#C93847",
+    "#FFFFFF",
+    "#C8CDD6",
+    "#8E96A4",
+    "#5E6573",
+    "#404652",
+    "#2A2E37",
 ]
 
 
@@ -140,10 +140,10 @@ def build_svg(
         )
 
     cards = [
-        (30, 66, "TOTAL STARS", str(stars), "ACROSS PUBLIC REPOS", "#FFF0DC"),
-        (336, 66, "FOLLOWERS", str(followers), "VERIFIED DEVELOPERS", "#FF9E8A"),
-        (30, 168, "FLAGSHIP REPOS", str(flagship_repos), "PUBLIC PROJECTS", "#FF6E7A"),
-        (336, 168, "COMMUNITY FORKS", str(forks), "ACTIVE ADOPTION", "#F3C37A"),
+        (30, 66, "TOTAL STARS", str(stars), "ACROSS PUBLIC REPOS", "#FFFFFF"),
+        (336, 66, "FOLLOWERS", str(followers), "VERIFIED DEVELOPERS", "#D4D8E0"),
+        (30, 168, "FLAGSHIP REPOS", str(flagship_repos), "PUBLIC PROJECTS", "#B8C0CC"),
+        (336, 168, "COMMUNITY FORKS", str(forks), "ACTIVE ADOPTION", "#9CA3AF"),
     ]
 
     card_w = 290
@@ -152,7 +152,7 @@ def build_svg(
     for cx, cy, label, value, sub, accent in cards:
         card_blocks.append(
             f"""    <g transform="translate({cx}, {cy})">
-      <rect x="0" y="0" width="{card_w}" height="{card_h}" rx="10" fill="url(#kpiFill)" stroke="#FFF0DC" stroke-opacity="0.18" stroke-width="1"/>
+      <rect x="0" y="0" width="{card_w}" height="{card_h}" rx="10" fill="url(#kpiFill)" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
       <rect x="14" y="0" width="{card_w - 28}" height="2.4" rx="1.2" fill="{accent}"/>
       <text x="16" y="24" class="kpi-label">{html.escape(label)}</text>
       <text x="16" y="57" class="kpi-value">{html.escape(value)}</text>
@@ -167,25 +167,25 @@ def build_svg(
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="656" height="336" viewBox="0 0 656 336" role="img" aria-label="Live GitHub Telemetry for {html.escape(USERNAME)}">
   <defs>
     <linearGradient id="tBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#220306"/>
-      <stop offset="48%" stop-color="#53070D"/>
-      <stop offset="82%" stop-color="#790B13"/>
-      <stop offset="100%" stop-color="#2E0408"/>
+      <stop offset="0%" stop-color="#060709"/>
+      <stop offset="48%" stop-color="#0E1015"/>
+      <stop offset="82%" stop-color="#151820"/>
+      <stop offset="100%" stop-color="#08090C"/>
     </linearGradient>
 
     <linearGradient id="tBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.42"/>
-      <stop offset="50%" stop-color="#D94552" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#FFF0DC" stop-opacity="0.26"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#8A919E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.28"/>
     </linearGradient>
 
     <linearGradient id="kpiFill" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#310409" stop-opacity="0.88"/>
-      <stop offset="100%" stop-color="#1D0205" stop-opacity="0.95"/>
+      <stop offset="0%" stop-color="#14171E" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#090A0D" stop-opacity="0.98"/>
     </linearGradient>
 
     <pattern id="tDotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.85" fill="#FFF0DC" fill-opacity="0.075"/>
+      <circle cx="2" cy="2" r="0.85" fill="#FFFFFF" fill-opacity="0.065"/>
     </pattern>
 
     <filter id="tGlow" x="-30%" y="-30%" width="160%" height="160%">
@@ -202,11 +202,11 @@ def build_svg(
 
     <style>
       .mono {{ font-family: 'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }}
-      .kpi-label {{ font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 9.5px; font-weight: 700; fill: #FFF0DC; fill-opacity: 0.72; letter-spacing: 1.1px; }}
-      .kpi-value {{ font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; font-size: 30px; font-weight: 800; fill: #FFF0DC; }}
-      .kpi-sub {{ font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 8.5px; font-weight: 700; fill-opacity: 0.92; letter-spacing: 0.9px; }}
-      .lang-name {{ font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 10px; font-weight: 700; fill: #FFF0DC; }}
-      .lang-pct {{ font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 10px; font-weight: 600; fill: #FFF0DC; fill-opacity: 0.68; }}
+      .kpi-label {{ font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 9.5px; font-weight: 700; fill: #D1D5DB; fill-opacity: 0.78; letter-spacing: 1.1px; }}
+      .kpi-value {{ font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; font-size: 30px; font-weight: 800; fill: #FFFFFF; }}
+      .kpi-sub {{ font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 8.5px; font-weight: 700; fill-opacity: 0.88; letter-spacing: 0.9px; }}
+      .lang-name {{ font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 10px; font-weight: 700; fill: #FFFFFF; }}
+      .lang-pct {{ font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: 10px; font-weight: 600; fill: #D1D5DB; fill-opacity: 0.72; }}
     </style>
   </defs>
 
@@ -215,7 +215,7 @@ def build_svg(
     <rect x="0" y="0" width="656" height="336" fill="url(#tDotGrid)"/>
 
     <!-- Subtle top-right corner spider web silk -->
-    <g stroke="#FFF0DC" stroke-opacity="0.12" stroke-width="1" fill="none">
+    <g stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1" fill="none">
       <line x1="656" y1="0" x2="536" y2="0"/>
       <line x1="656" y1="0" x2="562" y2="54"/>
       <line x1="656" y1="0" x2="600" y2="96"/>
@@ -225,10 +225,10 @@ def build_svg(
     </g>
 
     <rect x="1" y="1" width="654" height="334" rx="17.5" fill="none" stroke="url(#tBorder)" stroke-width="1.4"/>
-    <rect x="12" y="12" width="632" height="312" rx="13" fill="none" stroke="#FFF0DC" stroke-opacity="0.1" stroke-width="1"/>
+    <rect x="12" y="12" width="632" height="312" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1"/>
 
     <!-- Corner crosshairs -->
-    <g stroke="#FFF0DC" stroke-opacity="0.5" stroke-width="1.2">
+    <g stroke="#FFFFFF" stroke-opacity="0.46" stroke-width="1.2">
       <line x1="20" y1="24" x2="28" y2="24"/><line x1="24" y1="20" x2="24" y2="28"/>
       <line x1="628" y1="24" x2="636" y2="24"/><line x1="632" y1="20" x2="632" y2="28"/>
       <line x1="20" y1="312" x2="28" y2="312"/><line x1="24" y1="308" x2="24" y2="316"/>
@@ -236,12 +236,12 @@ def build_svg(
     </g>
 
     <!-- Header bar -->
-    <circle cx="38" cy="39" r="3.6" fill="#FFF0DC" filter="url(#tGlow)">
-      <animate attributeName="opacity" values="1;0.32;1" dur="2.4s" repeatCount="indefinite"/>
+    <circle cx="38" cy="39" r="3.6" fill="#FFFFFF" filter="url(#tGlow)">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2.4s" repeatCount="indefinite"/>
     </circle>
-    <text x="51" y="42.5" class="mono" font-size="11" font-weight="700" fill="#FFF0DC" letter-spacing="1.3">LIVE TELEMETRY // SPIDER-NET</text>
-    <text x="626" y="42.5" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="#FFF0DC" fill-opacity="0.68" letter-spacing="0.9">SYNCED · {html.escape(synced_utc)}</text>
-    <line x1="30" y1="54" x2="626" y2="54" stroke="#FFF0DC" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="51" y="42.5" class="mono" font-size="11" font-weight="700" fill="#FFFFFF" letter-spacing="1.3">LIVE TELEMETRY // SPIDER-NET</text>
+    <text x="626" y="42.5" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="#D1D5DB" fill-opacity="0.68" letter-spacing="0.9">SYNCED · {html.escape(synced_utc)}</text>
+    <line x1="30" y1="54" x2="626" y2="54" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
 
     <!-- 2x2 KPI Grid -->
 {cards_svg}

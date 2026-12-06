@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Trần Thành Đạt — Spider-Man Crimson HUD Profile" />
+  <img src="./assets/hero.svg" width="100%" alt="Trần Thành Đạt — Black & White Symbiote Spider-Man Profile" />
 </div>
 
 <p align="center">
