@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Trần Thành Đạt — Black & White Symbiote Spider-Man Profile" />
+  <img src="./assets/hero-noir.svg" width="100%" alt="Trần Thành Đạt — Black & White Symbiote Spider-Man Profile" />
 </div>
 
 <p align="center">
@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <img src="./assets/telemetry.svg" width="68.5%" alt="Live Telemetry — Spider-Net Infrastructure" />&nbsp;&nbsp;<img src="./assets/spiderman.gif" width="29.3%" alt="Spider-Man Web-Catch Animation" />
+  <img src="./assets/telemetry-noir.svg" width="68.5%" alt="Live Telemetry — Spider-Net Infrastructure" />&nbsp;&nbsp;<img src="./assets/spiderman-noir.gif" width="29.3%" alt="Spider-Man Web-Catch Animation" />
 </p>
 
 <div align="center">
-  <img src="./assets/snake.svg" width="100%" alt="GitHub Contribution Snake Animation" />
+  <img src="./assets/snake-noir.svg" width="100%" alt="GitHub Contribution Snake Animation" />
 </div>

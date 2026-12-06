@@ -14,7 +14,7 @@ from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "tobidt912").strip()
 TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
-OUTPUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "telemetry.svg"
+OUTPUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "telemetry-noir.svg"
 
 LANG_PALETTE = [
     "#FFFFFF",
