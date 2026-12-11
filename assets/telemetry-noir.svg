@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="656" height="336" viewBox="0 0 656 336" role="img" aria-label="Live GitHub Telemetry for tobidt912">
-  <!-- metrics:{"activity_30d":[["2026-11-12",0],["2026-11-13",0],["2026-11-14",0],["2026-11-15",1],["2026-11-16",0],["2026-11-17",0],["2026-11-18",0],["2026-11-19",0],["2026-11-20",0],["2026-11-21",0],["2026-11-22",0],["2026-11-23",0],["2026-11-24",0],["2026-11-25",0],["2026-11-26",0],["2026-11-27",1],["2026-11-28",0],["2026-11-29",0],["2026-11-30",0],["2026-12-01",0],["2026-12-02",0],["2026-12-03",0],["2026-12-04",3],["2026-12-05",0],["2026-12-06",19],["2026-12-07",3],["2026-12-08",7],["2026-12-09",22],["2026-12-10",3],["2026-12-11",0]],"followers":5,"forks":1,"languages":[["Dart",52],["JavaScript",36],["HTML",9],["CSS",2],["C++",1]],"repos":18,"stars":27,"top_repos":[["suc_khoe","Dart",10,1,""],["quizz","JavaScript",1,0,""],["dkmphone","HTML",1,0,""],["web","HTML",1,0,""]]} -->
+  <!-- metrics:{"activity_30d":[["2026-11-12",0],["2026-11-13",0],["2026-11-14",0],["2026-11-15",1],["2026-11-16",0],["2026-11-17",0],["2026-11-18",0],["2026-11-19",0],["2026-11-20",0],["2026-11-21",0],["2026-11-22",0],["2026-11-23",0],["2026-11-24",0],["2026-11-25",0],["2026-11-26",0],["2026-11-27",1],["2026-11-28",0],["2026-11-29",0],["2026-11-30",0],["2026-12-01",0],["2026-12-02",0],["2026-12-03",0],["2026-12-04",3],["2026-12-05",0],["2026-12-06",19],["2026-12-07",3],["2026-12-08",7],["2026-12-09",22],["2026-12-10",3],["2026-12-11",3]],"followers":5,"forks":1,"languages":[["Dart",55],["JavaScript",33],["HTML",8],["CSS",2],["C++",1]],"repos":18,"stars":27,"top_repos":[["suc_khoe","Dart",10,1,""],["quizz","JavaScript",1,0,""],["dkmphone","HTML",1,0,""],["web","HTML",1,0,""]]} -->
   <defs>
     <linearGradient id="tBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#060709"/>
@@ -72,7 +72,7 @@
       <animate attributeName="opacity" values="1;0.3;1" dur="2.4s" repeatCount="indefinite"/>
     </circle>
     <text x="51" y="42.5" class="mono" font-size="11" font-weight="700" fill="#FFFFFF" letter-spacing="1.3">LIVE TELEMETRY // SPIDER-NET</text>
-    <text x="626" y="42.5" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="#D1D5DB" fill-opacity="0.68" letter-spacing="0.9">SYNCED · 2026-12-11 01:18 UTC</text>
+    <text x="626" y="42.5" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="#D1D5DB" fill-opacity="0.68" letter-spacing="0.9">SYNCED · 2026-12-11 16:45 UTC</text>
     <line x1="30" y1="54" x2="626" y2="54" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
 
     <g transform="translate(30, 66)">
@@ -105,17 +105,17 @@
     </g>
 
     <g>
-      <rect x="30.0" y="274.0" width="291.1" height="8.0" rx="4" fill="#FFFFFF"/>
-      <rect x="325.1" y="274.0" width="200.6" height="8.0" rx="4" fill="#C8CDD6"/>
-      <rect x="529.8" y="274.0" width="49.5" height="8.0" rx="4" fill="#8E96A4"/>
-      <rect x="583.2" y="274.0" width="19.4" height="8.0" rx="4" fill="#5E6573"/>
-      <rect x="606.6" y="274.0" width="19.4" height="8.0" rx="4" fill="#404652"/>
+      <rect x="30.0" y="274.0" width="309.9" height="8.0" rx="4" fill="#FFFFFF"/>
+      <rect x="343.9" y="274.0" width="186.6" height="8.0" rx="4" fill="#C8CDD6"/>
+      <rect x="534.5" y="274.0" width="44.8" height="8.0" rx="4" fill="#8E96A4"/>
+      <rect x="583.4" y="274.0" width="19.3" height="8.0" rx="4" fill="#5E6573"/>
+      <rect x="606.7" y="274.0" width="19.3" height="8.0" rx="4" fill="#404652"/>
     </g>
 
     <g>
-      <g transform="translate(30.0, 304)"><circle cx="4" cy="-3.5" r="3.4" fill="#FFFFFF"/><text x="13" y="0" class="lang-name">Dart</text><text x="13" y="0" dx="31.0" class="lang-pct">52%</text></g>
-      <g transform="translate(155.0, 304)"><circle cx="4" cy="-3.5" r="3.4" fill="#C8CDD6"/><text x="13" y="0" class="lang-name">JavaScript</text><text x="13" y="0" dx="67.0" class="lang-pct">36%</text></g>
-      <g transform="translate(316.0, 304)"><circle cx="4" cy="-3.5" r="3.4" fill="#8E96A4"/><text x="13" y="0" class="lang-name">HTML</text><text x="13" y="0" dx="31.0" class="lang-pct">9%</text></g>
+      <g transform="translate(30.0, 304)"><circle cx="4" cy="-3.5" r="3.4" fill="#FFFFFF"/><text x="13" y="0" class="lang-name">Dart</text><text x="13" y="0" dx="31.0" class="lang-pct">55%</text></g>
+      <g transform="translate(155.0, 304)"><circle cx="4" cy="-3.5" r="3.4" fill="#C8CDD6"/><text x="13" y="0" class="lang-name">JavaScript</text><text x="13" y="0" dx="67.0" class="lang-pct">33%</text></g>
+      <g transform="translate(316.0, 304)"><circle cx="4" cy="-3.5" r="3.4" fill="#8E96A4"/><text x="13" y="0" class="lang-name">HTML</text><text x="13" y="0" dx="31.0" class="lang-pct">8%</text></g>
       <g transform="translate(441.0, 304)"><circle cx="4" cy="-3.5" r="3.4" fill="#5E6573"/><text x="13" y="0" class="lang-name">CSS</text><text x="13" y="0" dx="25.0" class="lang-pct">2%</text></g>
       <g transform="translate(560.0, 304)"><circle cx="4" cy="-3.5" r="3.4" fill="#404652"/><text x="13" y="0" class="lang-name">C++</text><text x="13" y="0" dx="25.0" class="lang-pct">1%</text></g>
     </g>
